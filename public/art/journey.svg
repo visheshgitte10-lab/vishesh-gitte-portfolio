@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 240" fill="none">
+  <style>
+    .beacon { transform-origin: 321px 74px; animation: beacon 4s ease-out infinite; }
+    @keyframes beacon { 0%, 100% { opacity: .2; transform: scale(.8); } 50% { opacity: .7; transform: scale(1.3); } }
+    @media (prefers-reduced-motion: reduce) { .beacon { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="trail" x1="40" y1="210" x2="400" y2="35" gradientUnits="userSpaceOnUse"><stop stop-color="#6541b7" stop-opacity=".25"/><stop offset=".55" stop-color="#ad85ff"/><stop offset="1" stop-color="#729eff"/></linearGradient>
+    <radialGradient id="halo"><stop stop-color="#8d5dff" stop-opacity=".32"/><stop offset="1" stop-color="#8d5dff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="260" cy="105" rx="170" ry="105" fill="url(#halo)"/>
+  <g stroke="url(#trail)" stroke-width="1.2">
+    <path d="M22 208C105 208 98 135 178 142S250 51 321 74 375 34 418 26"/>
+    <path d="M22 218C105 218 100 146 178 152S250 61 321 84 375 44 418 36" opacity=".65"/>
+    <path d="M22 228C105 228 102 157 178 162S250 71 321 94 375 54 418 46" opacity=".4"/>
+  </g>
+  <g fill="#bda2ff" stroke="#e5d8ff" stroke-width="1">
+    <circle cx="88" cy="179" r="4"/><circle cx="178" cy="142" r="4"/><circle cx="254" cy="88" r="4"/><circle cx="321" cy="74" r="4"/><circle cx="394" cy="41" r="4"/>
+  </g>
+  <g stroke="#9c7aff" opacity=".5"><path d="m254 75 8 13-8 13-8-13z"/><path d="m394 27 8 14-8 14-8-14z"/></g>
+  <circle class="beacon" cx="321" cy="74" r="11" stroke="#c6adff"/>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none">
+  <style>
+    .orbit { transform-origin: 200px 150px; animation: orbit 14s ease-in-out infinite alternate; }
+    @keyframes orbit { to { transform: rotate(12deg); } }
+    @media (prefers-reduced-motion: reduce) { .orbit { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="a" x1="94" y1="52" x2="278" y2="227" gradientUnits="userSpaceOnUse"><stop stop-color="#e3d6ff"/><stop offset=".46" stop-color="#986bff"/><stop offset="1" stop-color="#4038aa"/></linearGradient>
+    <linearGradient id="b" x1="140" y1="48" x2="254" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#8fa6ff"/><stop offset="1" stop-color="#29204f"/></linearGradient>
+    <radialGradient id="c"><stop stop-color="#8a52ff" stop-opacity=".38"/><stop offset="1" stop-color="#6336d0" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="200" cy="150" rx="180" ry="125" fill="url(#c)"/>
+  <g class="orbit" stroke="#a586ff" stroke-opacity=".32"><ellipse cx="200" cy="150" rx="165" ry="54" transform="rotate(-18 200 150)"/><ellipse cx="200" cy="150" rx="146" ry="40" transform="rotate(23 200 150)"/></g>
+  <g stroke="url(#a)" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M200 30 290 105 240 226 148 222 105 108Z" fill="#20163e" fill-opacity=".75"/>
+    <path d="M200 30 105 108 192 132Z" fill="url(#b)" fill-opacity=".55"/>
+    <path d="M200 30 192 132 290 105Z" fill="url(#a)" fill-opacity=".52"/>
+    <path d="M105 108 148 222 192 132Z" fill="#5140a2" fill-opacity=".55"/>
+    <path d="M192 132 148 222 240 226Z" fill="url(#b)" fill-opacity=".65"/>
+    <path d="M192 132 240 226 290 105Z" fill="#704bd3" fill-opacity=".52"/>
+    <path d="M200 30 192 132 240 226" stroke="#e5d9ff"/>
+  </g>
+  <g fill="#d1baff"><circle cx="54" cy="161" r="2"/><circle cx="337" cy="109" r="2.5"/><circle cx="192" cy="132" r="2.5"/></g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180" fill="none">
+  <style>
+    .signal { stroke-dasharray: 6 24; animation: signal 7s linear infinite; }
+    @keyframes signal { to { stroke-dashoffset: -120; } }
+    @media (prefers-reduced-motion: reduce) { .signal { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="wire" x1="0" y1="150" x2="420" y2="20" gradientUnits="userSpaceOnUse"><stop stop-color="#7052c8" stop-opacity=".1"/><stop offset=".6" stop-color="#aa8aff" stop-opacity=".8"/><stop offset="1" stop-color="#658cff" stop-opacity=".45"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#8851ff" stop-opacity=".26"/><stop offset="1" stop-color="#8851ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="280" cy="86" rx="135" ry="80" fill="url(#light)"/>
+  <g stroke="url(#wire)" stroke-width="1.4" stroke-linejoin="round">
+    <path d="M0 143h85l44-44h66l31-31h57"/>
+    <path d="M0 157h91l45-45h65l31-31h51"/>
+    <path d="M27 180h72l48-54h64l30-31h42"/>
+    <path d="M83 48h77l42-35h77"/>
+    <path d="M101 59h63l42-35h73"/>
+    <path d="M320 67h35l29-29h36M320 81h42l29-29h29M320 97h48l29-29h23"/>
+    <path d="m283 63 18-10 19 10v38l-19 11-18-11zM283 63l18 11 19-11M301 74v38"/>
+  </g>
+  <g fill="#c5afff"><circle cx="83" cy="48" r="3"/><circle cx="279" cy="13" r="3"/><circle cx="27" cy="177" r="3"/><circle cx="301" cy="53" r="3"/></g>
+  <path class="signal" d="M0 143h85l44-44h66l31-31h57" stroke="#d9c4ff" stroke-width="2"/>
+</svg>
