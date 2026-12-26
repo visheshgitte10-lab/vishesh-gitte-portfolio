@@ -1,0 +1,91 @@
+.learning-map, .system-lab {
+  border: 1px solid #302842;
+  background: linear-gradient(135deg, #151020, #0c0c15 70%);
+  border-radius: 20px;
+}
+.learning-map { max-width: 850px; margin: 24px 0; padding: 18px 22px 12px; }
+.map-heading, .lab-visual-top, .lab-visual-bottom, .flow-label { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.map-heading > span, .lab-visual-top > span:first-child, .lab-eyebrow, .lab-visual-bottom > span { display: inline-flex; align-items: center; gap: 8px; }
+.map-heading > span { color: #ddd0ff; font: 600 15px var(--heading); }
+.map-heading small, .lab-intro > p { color: var(--muted); font-size: 13px; }
+.learning-map-graph { position: relative; height: 210px; max-width: 680px; margin: 0 auto; }
+.learning-map-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.learning-map-lines path { fill: none; stroke: #52436e; stroke-width: 1.25; stroke-dasharray: 4 5; }
+.learning-map-lines path.current { stroke: #b796ff; stroke-width: 2; animation: map-flow 2.4s linear infinite; }
+@keyframes map-flow { to { stroke-dashoffset: -18; } }
+.map-node, .map-hub {
+  position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  color: #c7bed9; border: 1px solid #43365b; background: #161221; border-radius: 10px;
+  padding: 9px 12px; font-size: 13px; font-weight: 600; transition: background .2s, border-color .2s, color .2s;
+}
+.map-node svg { color: #a58bde; }
+.map-hub { left: 50%; top: 50%; border-radius: 30px; font-size: 12px; }
+.map-node:hover, .map-hub:hover, .map-node.selected, .map-hub.selected { background: #2a1d44; border-color: #9e78f0; color: #f2eaff; }
+.map-node.selected svg { color: #c5a9ff; }
+.skill-result-count { margin: 0 0 12px; color: #aaa0bc; font-size: 12px; }
+.system-lab { margin-top: 32px; padding: clamp(18px, 3vw, 34px); }
+.lab-intro { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 22px; }
+.lab-eyebrow { color: #bca0ff; font-size: 10px; letter-spacing: .14em; font-weight: 700; }
+.lab-intro h3 { margin: 8px 0 0; font: 600 clamp(26px, 3vw, 39px)/1.1 var(--heading); letter-spacing: -.055em; }
+.lab-intro > p { margin: 0; }
+.lab-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 20px; align-items: stretch; }
+.lab-visual {
+  position: relative; overflow: hidden; min-height: 370px; display: flex; flex-direction: column;
+  border: 1px solid #332a48; border-radius: 15px;
+  background: radial-gradient(ellipse at 50% 45%, #251743 0%, transparent 58%), #0b0b15;
+}
+.lab-visual::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .32;
+  background-image: linear-gradient(#322842 1px, transparent 1px), linear-gradient(90deg, #322842 1px, transparent 1px);
+  background-size: 28px 28px; mask-image: radial-gradient(ellipse at center, black, transparent 85%);
+}
+.lab-visual-top, .lab-visual-bottom { position: relative; z-index: 1; padding: 13px 16px; color: #b7abc9; font-size: 11px; }
+.lab-visual-top > span:last-child, .lab-visual-bottom > span, .flow-label span { font-size: 10px; font-weight: 650; letter-spacing: .1em; }
+.lab-visual-top > span:first-child { color: #e3d8fa; font-weight: 600; font-size: 13px; }
+.lab-visual-bottom > span i { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 10px currentColor; }
+.lab-visual-bottom button { display: inline-flex; align-items: center; gap: 6px; color: #d4c5ed; border: 1px solid #403251; background: #1b1528; border-radius: 20px; padding: 6px 10px; font-size: 11px; }
+.lab-visual-bottom button:hover { border-color: #a37beb; }
+.lab-artwork { position: relative; flex: 1; min-height: 260px; display: grid; place-items: center; }
+.lab-canvas { position: absolute; inset: 0; }
+.lab-canvas canvas { display: block; width: 100%; height: 100%; }
+.stack-art { position: absolute; width: min(100%, 420px); height: 100%; }
+.is-playing .stack-art-body { animation: stack-float 5s ease-in-out infinite; transform-origin: center; }
+@keyframes stack-float { 50% { transform: translateY(-5px); } }
+.lab-flow { min-width: 0; }
+.flow-label { margin: 0 0 10px; color: #e3d9f7; font: 600 15px var(--heading); }
+.flow-label span { font-family: "Inter Variable", sans-serif; color: #a49ab4; }
+.flow-stages { display: grid; gap: 0; }
+.flow-step { display: grid; }
+.flow-step button {
+  display: flex; align-items: center; gap: 11px; text-align: left; width: 100%; padding: 9px 12px;
+  color: #c3bad1; border: 1px solid #30283e; border-radius: 11px; background: #111019;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.flow-step button:hover { border-color: var(--stage-color); }
+.flow-step button.active { border-color: var(--stage-color); background: color-mix(in srgb, var(--stage-color) 12%, #111019); color: #fff; }
+.flow-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; color: var(--stage-color); background: color-mix(in srgb, var(--stage-color) 12%, #171323); }
+.flow-step strong { font-size: 14px; font-weight: 600; }
+.flow-step small { margin-left: auto; color: #a79ab8; font-size: 11px; }
+.flow-arrow { height: 14px; display: grid; place-items: center; color: #8165ac; }
+.flow-arrow svg { animation: flow-nudge 2.6s ease-in-out infinite; }
+.flow-step:nth-child(2) .flow-arrow svg { animation-delay: .3s; }
+.flow-step:nth-child(3) .flow-arrow svg { animation-delay: .6s; }
+@keyframes flow-nudge { 0%, 70%, 100% { transform: translateY(0); } 82% { transform: translateY(2px); color: #c3a6ff; } }
+.flow-detail { margin-top: 12px; min-height: 70px; padding: 10px 13px; border-left: 2px solid #8661d6; background: #181223; border-radius: 0 9px 9px 0; }
+.flow-detail p { margin: 0; color: #c3b7d2; font-size: 13px; line-height: 1.55; }
+@media (max-width: 760px) {
+  .lab-grid { grid-template-columns: 1fr; }
+  .lab-intro { display: block; }
+  .lab-intro > p { margin-top: 8px; }
+  .lab-visual { min-height: 300px; }
+  .lab-artwork { min-height: 220px; }
+  .learning-map { padding: 14px; }
+  .learning-map-graph { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .learning-map-lines { display: none; }
+  .map-node, .map-hub { position: static; transform: none; min-width: 0; padding: 9px 6px; border-radius: 9px; }
+  .map-hub { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .learning-map-lines path.current, .is-playing .stack-art-body, .flow-arrow svg { animation: none; }
+}

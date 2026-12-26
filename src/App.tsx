@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { HeroAtmosphere, OrbitArtwork } from './components/Atmosphere'
 import { About, Contact, Footer, Journey, Projects, Skills } from './components/PortfolioSections'
 import './experience.css'
+import './lab.css'
 
 const GalaxyScene = lazy(() => import('./components/GalaxyScene'))
 const navigation = [

@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { LearningMap } from './LearningMap'
+import { SystemLab } from './SystemLab'
 import {
   ArrowDown, ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, Check, ChevronDown, Copy,
   Code2, Compass, Container, Database, Github, GitBranch,
@@ -49,7 +51,6 @@ export function About() {
 }
 
 type Skill = { name: string; category: string; icon?: LucideIcon; symbol?: string }
-const categories = ['All', 'Programming', 'Web', 'Databases', 'Tools', 'Emerging', 'Strengths']
 const skills: Skill[] = [
   ...['Python', 'C', 'C++', 'Java', 'JavaScript'].map((name, i) => ({ name, category: 'Programming', symbol: ['Py', 'C', 'C++', 'Ja', 'JS'][i] })),
   { name: 'HTML', category: 'Web', icon: Code2 }, { name: 'CSS', category: 'Web', icon: Layers3 },
@@ -72,10 +73,8 @@ export function Skills() {
           <Heading number="02" label="SKILLS" title="Skills & strengths" description="A growing toolkit and the personal strengths behind my learning." />
           <img className="heading-art" src={`${import.meta.env.BASE_URL}art/circuits.svg`} alt="" loading="lazy" />
         </div>
-        <div className="filter-list" aria-label="Filter skills">
-          {categories.map(category => <button key={category} type="button" aria-pressed={filter === category}
-            className={filter === category ? 'selected' : ''} onClick={() => setFilter(category)}>{category}</button>)}
-        </div>
+        <LearningMap selected={filter} onSelect={setFilter} />
+        <p className="skill-result-count" role="status">Showing {skills.filter(skill => filter === 'All' || skill.category === filter).length} {filter === 'Strengths' ? 'strengths' : 'items'}</p>
         <div className="skill-showcase">
           <AnimatePresence mode="popLayout" initial={false}>
             {skills.filter(skill => filter === 'All' || skill.category === filter).map(({ name, category, icon: Icon, symbol }) => (
@@ -141,6 +140,7 @@ export function Projects() {
             </details>
           </div>
         </article>
+        <SystemLab />
       </div>
     </section>
   )
